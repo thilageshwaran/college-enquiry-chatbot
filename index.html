@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Enquiry Chatbot</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:auto;padding:16px}
+p{padding:10px;border-radius:8px;background:#eee;color:#111}
+p.me{background:#cfe3ff;text-align:right}
+form{display:flex;gap:8px}
+input{flex:1;padding:12px;font-size:16px}
+button{padding:12px}
+</style>
+</head>
+<body>
+<h2>College Enquiry Chatbot</h2>
+<div id="chat"><p>Ask about courses, hostel, admission or placements.</p></div>
+<form id="f"><input id="q" aria-label="Your question" autocomplete="off"><button>Send</button></form>
+<script>
+const office = "Please contact the college office.";
+const skip = ["the","is","are","for","what","how","about","college","there","and","you","can","any"];
+const words = t => (t.toLowerCase().match(/[a-z]+/g) || [])
+  .filter(w => w.length > 2 && !skip.includes(w))
+  .map(w => w.replace(/s$/, ""));
+let data = [];
+fetch("college_info.txt").then(r => r.ok ? r.text() : "")
+  .then(t => data = t.split(/\r?\n\s*\r?\n/).filter(x => x.trim()));
+
+function answer(q) {
+  const w = words(q);
+  if (w.some(x => ["fee","tuition","cost"].includes(x))) return "For fee details, please contact the college office.";
+  let best = office, top = 0;
+  for (const d of data) {
+    const dw = words(d);
+    const score = w.filter(x => dw.includes(x)).length;
+    if (score > top) { top = score; best = d; }
+  }
+  return best;
+}
+
+function add(text, cls) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  p.className = cls;
+  chat.appendChild(p);
+  p.scrollIntoView();
+}
+
+f.onsubmit = e => {
+  e.preventDefault();
+  if (!q.value.trim()) return;
+  add(q.value, "me");
+  add(answer(q.value), "bot");
+  q.value = "";
+};
+</script>
+</body>
+</html>
