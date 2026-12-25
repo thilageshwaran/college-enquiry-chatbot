@@ -1,0 +1,7 @@
+Courses offered: B.Tech in Computer Science, Electronics, Mechanical and Civil Engineering. (SAMPLE DATA)
+
+Hostel: Separate hostels are available for boys and girls. (SAMPLE DATA)
+
+Admission: Admission is based on the entrance exam rank. Contact the admission office for dates. (SAMPLE DATA)
+
+Placements: The placement cell conducts campus drives for final year students. (SAMPLE DATA)
